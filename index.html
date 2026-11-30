@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e4">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="含涵，生日快乐。一页慢慢长出来的小花园。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="含涵 · 生日快乐">
+<meta property="og:description" content="一页慢慢长出来的小花园。">
+<title>含涵 · 生日快乐</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --cream:#f7f1e4;
+    --paper:#fbf7ee;
+    --ink:#344137;
+    --ink-soft:#647064;
+    --muted:rgba(70,84,72,.55);
+    --sage:#7c9075;
+    --olive:#5e745b;
+    --gold:#c7a86b;
+    --terracotta:#b97d5f;
+    --line:rgba(94,116,91,.18);
+    --serif:"Songti SC","STZhongsong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif;
+    --mono:"Cascadia Mono","Consolas","SFMono-Regular",monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:var(--sans);
+    background:
+      radial-gradient(1000px 720px at 82% -10%, rgba(232,205,157,.32), rgba(232,205,157,0) 62%),
+      radial-gradient(900px 700px at 8% 100%, rgba(139,163,128,.2), rgba(139,163,128,0) 62%),
+      linear-gradient(180deg,#f9f4e8 0%,#f7f1e4 52%,#f4eddd 100%);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(199,168,107,.35);color:var(--ink)}
+
+  .sun{
+    position:fixed;
+    top:-24vh;
+    right:-16vw;
+    width:78vw;
+    height:78vw;
+    max-width:1000px;
+    max-height:1000px;
+    z-index:0;
+    pointer-events:none;
+    background:radial-gradient(circle, rgba(255,237,198,.5), rgba(255,237,198,0) 66%);
+    filter:blur(22px);
+    animation:sunBreathe 10s ease-in-out infinite;
+  }
+  @keyframes sunBreathe{
+    0%,100%{opacity:.7;transform:scale(1)}
+    50%{opacity:1;transform:scale(1.04)}
+  }
+  #pollen{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+  }
+  .grain{
+    position:fixed;
+    inset:0;
+    z-index:4;
+    pointer-events:none;
+    opacity:.04;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:180px 180px;
+  }
+
+  main{position:relative;z-index:2}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:100px 24px 86px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:48%;
+    width:min(82vw,720px);
+    height:min(82vw,720px);
+    transform:translate(-50%,-50%);
+    border:1px solid rgba(111,133,103,.15);
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    max-width:900px;
+  }
+  .hero-sprig{
+    width:64px;
+    height:auto;
+    margin-bottom:22px;
+  }
+  .eyebrow{
+    margin:0 0 22px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.28em;
+    text-indent:.28em;
+    color:rgba(94,116,91,.75);
+  }
+  .name{
+    margin:0;
+    font-family:var(--serif);
+    font-size:clamp(88px,16vw,164px);
+    font-weight:500;
+    line-height:1.04;
+    letter-spacing:.08em;
+    text-indent:.08em;
+    color:var(--ink);
+  }
+  .hero-sub{
+    margin:16px 0 0;
+    font-family:var(--serif);
+    font-size:clamp(23px,3.2vw,32px);
+    letter-spacing:.3em;
+    text-indent:.3em;
+    color:var(--sage);
+  }
+  .first-wish{
+    max-width:620px;
+    margin:34px auto 0;
+    font-family:var(--serif);
+    font-size:clamp(19px,2.3vw,24px);
+    line-height:1.8;
+    letter-spacing:.05em;
+    color:#3c4a3e;
+  }
+  .scroll-link{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    margin-top:48px;
+    color:rgba(70,84,72,.5);
+    font-family:var(--mono);
+    font-size:8.5px;
+    letter-spacing:.14em;
+    text-decoration:none;
+    transition:color .3s ease;
+  }
+  .scroll-link:hover{color:var(--olive)}
+  .scroll-link i{
+    display:block;
+    width:1px;
+    height:34px;
+    background:linear-gradient(180deg,var(--gold),transparent);
+    transform-origin:top;
+    animation:scrollLine 2.4s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%,100%{transform:scaleY(.35);opacity:.35}
+    50%{transform:scaleY(1);opacity:1}
+  }
+
+  .hero-inner > *{
+    opacity:0;
+    animation:heroIn 1s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .hero-inner > *:nth-child(1){animation-delay:.08s}
+  .hero-inner > *:nth-child(2){animation-delay:.18s}
+  .hero-inner > *:nth-child(3){animation-delay:.3s}
+  .hero-inner > *:nth-child(4){animation-delay:.42s}
+  .hero-inner > *:nth-child(5){animation-delay:.56s}
+  .hero-inner > *:nth-child(6){animation-delay:.7s}
+  @keyframes heroIn{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* ---------- 花园 ---------- */
+  .garden{
+    position:relative;
+    padding:20px 20px 0;
+  }
+  .path{
+    position:relative;
+    width:min(1050px,100%);
+    margin:0 auto;
+    padding:20px 0 10px;
+  }
+  .vine{
+    position:absolute;
+    left:50%;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:linear-gradient(180deg,transparent,rgba(94,116,91,.26) 7%,rgba(94,116,91,.26) 93%,transparent);
+    pointer-events:none;
+  }
+  .wish-block{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 240px minmax(0,1fr);
+    align-items:center;
+    gap:clamp(22px,4vw,58px);
+    min-height:390px;
+    padding:32px 0;
+  }
+  .wish-copy{max-width:360px;position:relative;z-index:2}
+  .wish-block.left .wish-copy{
+    grid-column:1;
+    justify-self:end;
+    text-align:right;
+  }
+  .wish-block.right .wish-copy{
+    grid-column:3;
+    justify-self:start;
+    text-align:left;
+  }
+  .wish-label{
+    margin:0 0 16px;
+    font-family:var(--mono);
+    font-size:8px;
+    letter-spacing:.2em;
+    color:rgba(185,125,95,.85);
+  }
+  .wish-text{
+    margin:0;
+    font-family:var(--serif);
+    font-size:clamp(24px,3vw,32px);
+    line-height:1.65;
+    letter-spacing:.04em;
+    color:var(--ink);
+  }
+  .botanical{
+    grid-column:2;
+    grid-row:1;
+    align-self:end;
+    justify-self:center;
+    width:min(240px,100%);
+    position:relative;
+    z-index:1;
+  }
+  .flower-svg{
+    display:block;
+    width:100%;
+    height:auto;
+    overflow:visible;
+  }
+
+  .js .wish-copy{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .9s ease .15s, transform .9s cubic-bezier(.2,.8,.2,1) .15s;
+  }
+  .js .wish-block.in .wish-copy{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .js .stem{
+    transform-box:fill-box;
+    transform-origin:50% 100%;
+    transform:scaleY(0);
+    transition:transform 1.15s cubic-bezier(.2,.8,.2,1);
+  }
+  .js .wish-block.in .stem{transform:scaleY(1)}
+  .js .leaves{
+    transform-box:fill-box;
+    transform-origin:50% 50%;
+    opacity:0;
+    transform:scale(.72) translateY(6px);
+    transition:opacity .75s ease .35s, transform .85s cubic-bezier(.2,.8,.2,1) .35s;
+  }
+  .js .wish-block.in .leaves{
+    opacity:1;
+    transform:scale(1) translateY(0);
+  }
+  .js .petals{
+    transform-box:fill-box;
+    transform-origin:50% 50%;
+    opacity:0;
+    transform:scale(.5);
+    transition:opacity .8s ease .62s, transform .95s cubic-bezier(.2,.8,.2,1) .62s;
+  }
+  .js .wish-block.in .petals{
+    opacity:1;
+    transform:scale(1);
+  }
+  .js .seeds{
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity 1s ease .9s, transform 1s ease .9s;
+  }
+  .js .wish-block.in .seeds{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .wish-block.in .flower-head{
+    transform-box:fill-box;
+    transform-origin:50% 100%;
+    animation:sway 7s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{transform:rotate(-.8deg)}
+    50%{transform:rotate(.8deg)}
+  }
+
+  .wish-block + .wish-block{border-top:1px solid rgba(94,116,91,.08)}
+
+  /* ---------- 结尾 ---------- */
+  .finale{
+    position:relative;
+    padding:clamp(60px,10vh,100px) 20px clamp(60px,9vh,90px);
+    text-align:center;
+    background:linear-gradient(180deg,rgba(254,250,241,0) 0%,rgba(235,228,210,.38) 100%);
+  }
+  .final-sprig{
+    display:block;
+    width:min(190px,42vw);
+    height:auto;
+    margin:0 auto 22px;
+  }
+  .final-label{
+    margin:0 0 14px;
+    font-family:var(--mono);
+    font-size:8px;
+    letter-spacing:.24em;
+    color:rgba(94,116,91,.65);
+  }
+  .finale h2{
+    margin:0;
+    font-family:var(--serif);
+    font-size:clamp(32px,5vw,48px);
+    font-weight:500;
+    letter-spacing:.08em;
+    text-indent:.08em;
+    color:var(--ink);
+  }
+  .final-date{
+    margin:16px 0 0;
+    font-family:var(--mono);
+    font-size:8px;
+    letter-spacing:.22em;
+    color:rgba(70,84,72,.36);
+  }
+  .back-top{
+    display:inline-block;
+    margin-top:28px;
+    padding-bottom:4px;
+    border-bottom:1px solid rgba(94,116,91,.26);
+    font-family:var(--mono);
+    font-size:8.5px;
+    letter-spacing:.16em;
+    color:rgba(70,84,72,.45);
+    text-decoration:none;
+    transition:color .3s ease, border-color .3s ease;
+  }
+  .back-top:hover{color:var(--olive);border-color:var(--olive)}
+
+  footer{
+    padding:0 20px 34px;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:7.5px;
+    letter-spacing:.2em;
+    color:rgba(70,84,72,.28);
+  }
+
+  @media (max-width:760px){
+    .hero{padding:84px 18px 68px}
+    .hero::before{width:90vw;height:90vw}
+    .name{font-size:clamp(76px,22vw,104px)}
+    .hero-sub{font-size:22px;letter-spacing:.22em;text-indent:.22em}
+    .first-wish{font-size:18px;line-height:1.85;margin-top:28px}
+    .garden{padding:0 16px}
+    .path{padding:0}
+    .vine{display:none}
+    .wish-block{
+      grid-template-columns:1fr;
+      gap:14px;
+      min-height:0;
+      padding:42px 0 46px;
+    }
+    .wish-block .botanical{
+      grid-column:1;
+      grid-row:1;
+      width:180px;
+      align-self:auto;
+      justify-self:center;
+    }
+    .wish-block .wish-copy{
+      grid-column:1;
+      grid-row:2;
+      justify-self:center;
+      text-align:center;
+      max-width:100%;
+    }
+    .wish-text{font-size:23px;line-height:1.7}
+    .wish-label{margin-bottom:12px}
+    .wish-block + .wish-block{border-top:0}
+    .wish-block + .wish-block::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:50%;
+      width:24px;
+      height:1px;
+      transform:translateX(-50%);
+      background:rgba(94,116,91,.2);
+    }
+    .finale{padding-top:50px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .js .stem{transform:scaleY(1)}
+    .js .leaves,
+    .js .petals,
+    .js .seeds{opacity:1;transform:none}
+    .js .wish-copy{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="sun" aria-hidden="true"></div>
+<canvas id="pollen" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <svg class="hero-sprig" viewBox="0 0 80 64" aria-hidden="true">
+        <path d="M40 61 C40 45 39 29 41 13" fill="none" stroke="#7c9075" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M40 42 C28 36 18 40 12 48 C25 52 35 48 40 42Z" fill="#a9b89f" opacity=".8"/>
+        <path d="M41 30 C53 24 63 28 69 36 C57 40 47 36 41 30Z" fill="#91a58a" opacity=".8"/>
+        <path d="M41 20 C33 14 31 5 35 1 C41 7 43 14 41 20Z" fill="#b7c5ad" opacity=".75"/>
+      </svg>
+      <p class="eyebrow">A GARDEN FOR 含涵 / 2026</p>
+      <h1 class="name">含涵</h1>
+      <p class="hero-sub">生日快乐</p>
+      <p class="first-wish">新的一岁，自在、开心、万事顺意。</p>
+      <a class="scroll-link" href="#garden">
+        <span>往下走，花园会慢慢长出来</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="garden" id="garden">
+    <div class="path">
+      <div class="vine" aria-hidden="true"></div>
+
+      <article class="wish-block left">
+        <div class="wish-copy">
+          <p class="wish-label">01 / COSMOS</p>
+          <p class="wish-text">愿你喜欢的事，都能被认真对待。</p>
+        </div>
+        <div class="botanical" aria-hidden="true">
+          <svg class="flower-svg" viewBox="0 0 220 340">
+            <path class="stem" d="M110 334 C106 288 114 235 110 158" fill="none" stroke="#74886e" stroke-width="2" stroke-linecap="round"/>
+            <g class="leaves">
+              <path d="M109 272 C91 260 78 264 69 275 C86 283 99 280 109 272Z" fill="#a4b399" opacity=".8"/>
+              <path d="M111 301 C129 289 143 294 151 305 C134 313 121 310 111 301Z" fill="#8da184" opacity=".8"/>
+              <path d="M110 244 C98 232 85 234 77 243 C90 250 102 249 110 244Z" fill="#b0bea5" opacity=".7"/>
+            </g>
+            <g class="flower-head">
+              <g class="petals">
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1"/>
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1" transform="rotate(45 110 132)"/>
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1" transform="rotate(90 110 132)"/>
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1" transform="rotate(135 110 132)"/>
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1" transform="rotate(180 110 132)"/>
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1" transform="rotate(225 110 132)"/>
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1" transform="rotate(270 110 132)"/>
+                <path d="M110 132 C98 123 96 102 110 92 C124 102 122 123 110 132Z" fill="#fcf7ed" stroke="#c9bfa6" stroke-width="1.1" transform="rotate(315 110 132)"/>
+                <circle cx="110" cy="132" r="11" fill="#d1aa65"/>
+                <circle cx="106" cy="128" r="2" fill="#f8edcf" opacity=".7"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <article class="wish-block right">
+        <div class="botanical" aria-hidden="true">
+          <svg class="flower-svg" viewBox="0 0 220 340">
+            <path class="stem" d="M110 334 C108 284 112 222 110 118" fill="none" stroke="#71856c" stroke-width="3" stroke-linecap="round"/>
+            <g class="leaves">
+              <path d="M109 286 C90 276 76 281 67 294 C84 301 98 297 109 286Z" fill="#91a486"/>
+              <path d="M111 264 C130 254 144 260 153 273 C136 280 122 276 111 264Z" fill="#7f9579"/>
+              <path d="M110 236 C92 226 78 231 69 244 C86 251 100 247 110 236Z" fill="#9caf92"/>
+              <path d="M111 208 C129 198 143 204 152 217 C135 224 121 220 111 208Z" fill="#8ba083"/>
+              <path d="M110 180 C94 172 82 177 74 188 C89 194 102 190 110 180Z" fill="#a2b398"/>
+              <path d="M111 152 C127 144 139 149 147 160 C133 166 120 162 111 152Z" fill="#8da184"/>
+            </g>
+            <g class="flower-head">
+              <g class="petals">
+                <g transform="translate(110 118)">
+                  <circle cx="0" cy="-8" r="4" fill="#f7efdc"/><circle cx="7.6" cy="-2.5" r="4" fill="#f7efdc"/><circle cx="4.7" cy="6.5" r="4" fill="#f7efdc"/><circle cx="-4.7" cy="6.5" r="4" fill="#f7efdc"/><circle cx="-7.6" cy="-2.5" r="4" fill="#f7efdc"/>
+                  <circle cx="0" cy="0" r="3" fill="#d1ad6b"/>
+                </g>
+                <g transform="translate(88 145) scale(.7)">
+                  <circle cx="0" cy="-8" r="4" fill="#f7efdc"/><circle cx="7.6" cy="-2.5" r="4" fill="#f7efdc"/><circle cx="4.7" cy="6.5" r="4" fill="#f7efdc"/><circle cx="-4.7" cy="6.5" r="4" fill="#f7efdc"/><circle cx="-7.6" cy="-2.5" r="4" fill="#f7efdc"/>
+                  <circle cx="0" cy="0" r="3" fill="#d1ad6b"/>
+                </g>
+                <g transform="translate(134 156) scale(.65)">
+                  <circle cx="0" cy="-8" r="4" fill="#f7efdc"/><circle cx="7.6" cy="-2.5" r="4" fill="#f7efdc"/><circle cx="4.7" cy="6.5" r="4" fill="#f7efdc"/><circle cx="-4.7" cy="6.5" r="4" fill="#f7efdc"/><circle cx="-7.6" cy="-2.5" r="4" fill="#f7efdc"/>
+                  <circle cx="0" cy="0" r="3" fill="#d1ad6b"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="wish-copy">
+          <p class="wish-label">02 / OLIVE</p>
+          <p class="wish-text">愿你想去的地方，都在脚下慢慢展开。</p>
+        </div>
+      </article>
+
+      <article class="wish-block left">
+        <div class="wish-copy">
+          <p class="wish-label">03 / DANDELION</p>
+          <p class="wish-text">愿好运常常路过，烦恼轻轻散开。</p>
+        </div>
+        <div class="botanical" aria-hidden="true">
+          <svg class="flower-svg" viewBox="0 0 220 360">
+            <path class="stem" d="M110 354 C107 296 112 232 110 150" fill="none" stroke="#71856c" stroke-width="2" stroke-linecap="round"/>
+            <g class="leaves">
+              <path d="M108 332 C82 326 64 336 54 352 C80 358 98 348 108 332Z" fill="#9eaf92" opacity=".8"/>
+              <path d="M112 332 C138 326 156 336 166 352 C140 358 122 348 112 332Z" fill="#8ca084" opacity=".8"/>
+            </g>
+            <g class="flower-head">
+              <g class="petals">
+                <g stroke="#b7a77f" stroke-width="1" opacity=".8">
+                  <line x1="110" y1="120" x2="110" y2="72"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(22.5 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(45 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(67.5 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(90 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(112.5 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(135 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(157.5 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(180 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(202.5 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(225 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(247.5 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(270 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(292.5 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(315 110 120)"/>
+                  <line x1="110" y1="120" x2="110" y2="72" transform="rotate(337.5 110 120)"/>
+                </g>
+                <circle cx="110" cy="120" r="4" fill="#c7b68d"/>
+              </g>
+              <g class="seeds">
+                <g transform="translate(154 67) rotate(18)" stroke="#b7a77f" stroke-width="1" fill="#d6c8a6">
+                  <line x1="0" y1="0" x2="0" y2="-12"/><circle cx="0" cy="-14" r="2"/>
+                </g>
+                <g transform="translate(78 47) rotate(-24)" stroke="#b7a77f" stroke-width="1" fill="#d6c8a6">
+                  <line x1="0" y1="0" x2="0" y2="-10"/><circle cx="0" cy="-12" r="1.8"/>
+                </g>
+                <g transform="translate(150 34) rotate(34)" stroke="#b7a77f" stroke-width="1" fill="#d6c8a6">
+                  <line x1="0" y1="0" x2="0" y2="-9"/><circle cx="0" cy="-11" r="1.6"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <article class="wish-block right">
+        <div class="botanical" aria-hidden="true">
+          <svg class="flower-svg" viewBox="0 0 220 340">
+            <path class="stem" d="M110 334 C108 286 112 226 110 150" fill="none" stroke="#71856c" stroke-width="2" stroke-linecap="round"/>
+            <g class="leaves">
+              <path d="M109 290 C90 279 76 284 67 297 C84 304 98 300 109 290Z" fill="#9aac8f" opacity=".85"/>
+              <path d="M111 260 C130 249 144 255 153 268 C136 275 122 271 111 260Z" fill="#84997d" opacity=".85"/>
+              <path d="M110 230 C96 220 84 224 76 234 C90 241 102 238 110 230Z" fill="#a8b79c" opacity=".75"/>
+            </g>
+            <g class="flower-head">
+              <g class="petals">
+                <g transform="translate(110 112)">
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e9cf94" stroke="#c9a96a" stroke-width="1"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e9cf94" stroke="#c9a96a" stroke-width="1" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e9cf94" stroke="#c9a96a" stroke-width="1" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e9cf94" stroke="#c9a96a" stroke-width="1" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e9cf94" stroke="#c9a96a" stroke-width="1" transform="rotate(288)"/>
+                  <circle cx="0" cy="0" r="5" fill="#b9825a"/>
+                </g>
+                <g transform="translate(84 152) scale(.8)">
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#ead29a" stroke="#c9a96a" stroke-width="1"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#ead29a" stroke="#c9a96a" stroke-width="1" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#ead29a" stroke="#c9a96a" stroke-width="1" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#ead29a" stroke="#c9a96a" stroke-width="1" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#ead29a" stroke="#c9a96a" stroke-width="1" transform="rotate(288)"/>
+                  <circle cx="0" cy="0" r="5" fill="#b9825a"/>
+                </g>
+                <g transform="translate(136 166) scale(.72)">
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e5c88c" stroke="#c9a96a" stroke-width="1"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e5c88c" stroke="#c9a96a" stroke-width="1" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e5c88c" stroke="#c9a96a" stroke-width="1" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e5c88c" stroke="#c9a96a" stroke-width="1" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-12" rx="6" ry="13" fill="#e5c88c" stroke="#c9a96a" stroke-width="1" transform="rotate(288)"/>
+                  <circle cx="0" cy="0" r="5" fill="#b9825a"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="wish-copy">
+          <p class="wish-label">04 / BUTTERCUP</p>
+          <p class="wish-text">愿平安、自在，常有小小的开心。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="finale">
+    <svg class="final-sprig" viewBox="0 0 200 80" aria-hidden="true">
+      <path d="M16 68 C62 66 108 56 184 24" fill="none" stroke="#7c9075" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M58 61 C48 50 34 48 24 54 C32 64 48 66 58 61Z" fill="#9db092" opacity=".8"/>
+      <path d="M92 50 C84 38 70 36 60 42 C68 52 84 54 92 50Z" fill="#aebca3" opacity=".8"/>
+      <path d="M126 39 C118 27 104 25 94 31 C102 41 118 43 126 39Z" fill="#8ea286" opacity=".8"/>
+      <path d="M158 29 C152 18 140 15 130 20 C137 30 149 32 158 29Z" fill="#b6c3ab" opacity=".8"/>
+    </svg>
+    <p class="final-label">HAPPY BIRTHDAY / 2026</p>
+    <h2>生日快乐，含涵。</h2>
+    <p class="final-date">MAY THE GARDEN GROW SLOWLY</p>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </section>
+
+  <footer>2026 · A SMALL GARDEN</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- 漂浮花粉 ---------------- */
+  var canvas = document.getElementById('pollen');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var motes = [];
+  var COLORS = ['199,168,107', '124,144,117', '185,125,95'];
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function build() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    var count = W < 600 ? 24 : 42;
+    motes = [];
+    for (var i = 0; i < count; i++) {
+      motes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: rand(0.4, 1.5),
+        a: rand(0.06, 0.24),
+        vx: rand(-0.06, 0.06),
+        vy: rand(-0.08, -0.02),
+        p: Math.random() * Math.PI * 2
+      });
+    }
+    if (reduce) draw(0);
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      m.x += m.vx;
+      m.y += m.vy;
+      if (m.y < -8) {
+        m.y = H + 8;
+        m.x = Math.random() * W;
+      }
+      if (m.x < -8) m.x = W + 8;
+      if (m.x > W + 8) m.x = -8;
+      var tw = 0.6 + 0.4 * Math.sin(t * 0.001 + m.p);
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + COLORS[i % COLORS.length] + ',' + (m.a * tw).toFixed(3) + ')';
+      ctx.fill();
+    }
+  }
+
+  function loop(t) {
+    draw(t);
+    requestAnimationFrame(loop);
+  }
+
+  build();
+  window.addEventListener('resize', build);
+  if (!reduce) requestAnimationFrame(loop);
+
+  /* ---------------- 滚动生长 ---------------- */
+  var blocks = document.querySelectorAll('.wish-block');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.22 });
+    blocks.forEach(function (block) { io.observe(block); });
+  } else {
+    blocks.forEach(function (block) { block.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
